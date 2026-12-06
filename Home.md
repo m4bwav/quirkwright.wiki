@@ -1,4 +1,4 @@
-quirkwright is a Claude Code plugin for coding agents that run on a Windows host. It holds one skill (four short rules, with references loaded only when a rule applies), a standard-library script `qw.py`, and two hooks that are on by default.
+quirkwright is an agent plugin for coding agents that run on a Windows host. It holds one skill (four short rules, with references loaded only when a rule applies), a standard-library script `qw.py`, and two hooks that are on by default.
 
 Agents are mostly trained on Linux transcripts. On Windows they lose backslashes in Bash heredocs, save files with CRLF or a BOM without noticing, read `$!` as a Windows pid when it is not, kill every `python.exe` on the machine, and write wait loops that never see the job fail. quirkwright covers those cases.
 
