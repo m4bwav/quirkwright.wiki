@@ -14,7 +14,7 @@ claude plugin marketplace add m4bwav/quirkwright
 claude plugin install quirkwright@quirkwright
 ```
 
-Restart Claude Code after installing or updating, so the hooks load. Other agents (Copilot, Codex, Cursor) can read `skills/quirkwright/SKILL.md` as plain markdown and run `qw.py` directly; the hooks are Claude Code only.
+Claude Code 2.1.339 or later loads a newly installed plugin in open sessions by itself. On an older version, and after an update, type `/reload-plugins` or start a new session. Other agents (Copilot, Codex, Cursor) can read `skills/quirkwright/SKILL.md` as plain markdown and run `qw.py` directly; the hooks are Claude Code only.
 
 ## What needs what
 
@@ -28,7 +28,7 @@ The examples on these pages ran on Windows 11 with Python 3.14. macOS and Linux 
 
 ## First commands
 
-Run `doctor` once in a new environment. It prints one JSON object with the shells it found, whether `python3` is the Store stub, how much path length is left under the cwd, and whether stdout is UTF-8, plus a `warnings` list. Its output names local paths, so it is not shown here.
+Run `doctor` once in a new environment. It prints one JSON object with your Claude Code version and the fixed quirks it still has, the shells it found, whether `python3` is the Store stub, how much path length is left under the cwd, and whether stdout is UTF-8, plus a `warnings` list. Its output names local paths, so it is not shown here.
 
 ```sh
 python qw.py doctor --plugin quirkwright

@@ -1,4 +1,4 @@
-`qw.py` lives in `skills/quirkwright/scripts/`. Every command prints one JSON object and exits 0 when `ok` is true, 1 otherwise. The outputs below are from 0.2.1 on Windows 11, Python 3.14, run in a scratch folder.
+`qw.py` lives in `skills/quirkwright/scripts/`. Every command prints one JSON object and exits 0 when `ok` is true, 1 otherwise (`doctor` has no `ok`). The outputs below are from 0.5.0 on Windows 11, Python 3.14, run in a scratch folder.
 
 ## check
 
@@ -174,10 +174,48 @@ python qw.py wait bad.log --done DONE --fail "Traceback|ERROR" --deadline 2 --in
 }
 ```
 
+## hidden-run
+
+```sh
+python qw.py hidden-run [--timeout S] [--log FILE] -- COMMAND...
+```
+
+Runs a command on a separate, hidden Windows desktop. Its windows never show and never take the keyboard focus, which suits tests of games and window programs. The programs it starts end with it. What the command prints comes first, then the report: exit code, how many windows it opened, and whether anything took the foreground. Packaged apps from the Store (the new Notepad, Calculator) open on the normal desktop or fail here.
+
+## automode
+
+```sh
+python qw.py automode list
+python qw.py automode plan PRESETS... [--set KEY=VALUE] [--rule TEXT]
+python qw.py automode apply PRESETS... --apply
+python qw.py automode revert --apply
+```
+
+Allow rules for Claude Code's auto mode, for the actions it blocked most often by mistake: merging your own pull requests, installs, cleaning up scratch files and so on. You run this yourself; an agent in auto mode is not allowed to.
+
+- `list` names the presets and the values each one needs.
+- `plan` shows the rules without writing. `apply` and `revert` write only with `--apply`, after a backup of the settings file.
+- `all` takes every preset except `others-repos` and `publish`, which you name one by one.
+- Each rule is tagged, so `revert` removes exactly those and a second `apply` updates them in place.
+
 ## doctor
 
 ```sh
-python qw.py doctor [--plugin NAME]
+python qw.py doctor [--plugin NAME] [--claude-code VERSION] [--ssh-config PATH]
 ```
 
-Read-only. Reports `platform`, `python`, `stdout_encoding`, which of `bash`, `pwsh`, `powershell` and `py` are on PATH, whether this is an MSYS shell, whether `python3` is the Store stub, the cwd and its length, `path_headroom` (259 minus the cwd length), whether `~/.claude.json` has an MCP project key that differs from the cwd only by case, and with `--plugin` the plugin's `installPath` and version from `installed_plugins.json`. Warnings are added when `python3` is the stub, headroom is under 110, the MCP key case differs, or stdout is not UTF-8.
+Read-only. It names the Claude Code version it runs in (`claude_code`), the since-fixed quirks that this version still has (`quirks_there`) and those it no longer has (`quirks_fixed`). `--claude-code 2.1.338` asks about another version:
+
+```text
+  "quirks_there": [
+    "plugin-install-needs-reload (fixed in 2.1.339)",
+    "edit-rewrites-mixed-line-ends (fixed in 2.1.339)",
+    "bash-halves-backslashes (fixed in 2.1.340)",
+    "mcp-servers-differ-by-path-spelling (fixed in 2.1.346)",
+    "file-tools-decode-unicode-escapes (fixed in 2.1.349)",
+    "long-sleep-refused (fixed in 2.1.349)"
+  ],
+  "quirks_fixed": [],
+```
+
+It also reports `platform`, `python`, `stdout_encoding`, which of `bash`, `pwsh`, `powershell` and `py` are on PATH, whether this is an MSYS shell, whether `python3` is the Store stub, the cwd and its length, `path_headroom` (259 minus the cwd length), whether `~/.claude.json` has an MCP project key that differs from the cwd only by case, and with `--plugin` the plugin's `installPath` and version from `installed_plugins.json`. `ssh_config` lists `UseKeychain` lines that make ssh stop on Windows. Warnings are added when `python3` is the stub, headroom is under 110, stdout is not UTF-8, such an ssh line is found, or the MCP key case differs on a version that cares about it.

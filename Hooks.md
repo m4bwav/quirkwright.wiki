@@ -1,12 +1,11 @@
-The plugin ships `hooks/hooks.json`, which Claude Code loads from an installed plugin. Since 0.2.1 it turns two hooks on. A third stays off in `hooks/hooks.example.json`, a file name Claude Code ignores.
+The plugin ships `hooks/hooks.json`, which Claude Code loads from an installed plugin. It turns two hooks on.
 
-| Hook | State | Event | Does |
-|---|---|---|---|
-| `guards.py kill` | on | PreToolUse, Bash and PowerShell | Blocks a kill by image name and points to `qw.py pid` |
-| `guards.py check` | on | PostToolUse, Write and Edit | Runs `qw.py check` on the written file and adds a warning; never blocks |
-| `guards.py heredoc` | off | PreToolUse, Bash | Warns when a heredoc feeding Python carries a backslash; never blocks |
+| Hook | Event | Does |
+|---|---|---|
+| `guards.py kill` | PreToolUse, Bash and PowerShell | Blocks a kill by image name and points to `qw.py pid` |
+| `guards.py check` | PostToolUse, Write and Edit | Runs `qw.py check` on the written file and adds a warning; never blocks |
 
-All three run `py -3`, so they need the Windows `py` launcher.
+Both run `py -3`, so they need the Windows `py` launcher.
 
 ## Kill guard
 
@@ -34,7 +33,10 @@ and a file with a BOM:
 
 A clean file gets nothing. The hook runs `check` without `--expect-eol`, so a file saved with CRLF passes silently; run `qw.py check FILE --expect-eol lf` yourself when line endings matter.
 
-## Turning hooks on or off
+## Turning a hook off
 
-- To turn the heredoc warning on: copy its entry from `hooks.example.json` into `hooks.json` in the installed plugin folder and restart. An update of the plugin replaces that folder, so the change does not survive one. Copying the entry into `~/.claude/settings.json` with the plugin path written out does survive.
-- To turn a hook off: remove its entry from `hooks.json`, with the same caveat; or disable the plugin.
+Remove its entry from `hooks.json` in the installed plugin folder, or disable the plugin. An update of the plugin replaces that folder, so an edit there does not survive one.
+
+## The heredoc warning is gone
+
+Up to 0.4.4 the plugin carried a third hook, off by default, that warned about backslashes in a heredoc. Claude Code 2.1.340 fixed the cause, so 0.5.0 removed it. If you turned it on, delete its entry; an entry that stays gets no output. The same goes for a hook of your own that refuses or doubles backslashes: since 2.1.341 Bash refuses most commands whose backslashes a hook doubled.

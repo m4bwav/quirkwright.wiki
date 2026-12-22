@@ -6,5 +6,5 @@ Errors a missing or wrong prerequisite gives, and their fixes.
 - **Typing `python` opens the Microsoft Store.** A Windows shortcut stands in for Python. Install it from python.org ([Install Python](Install-Python#windows)).
 - **`SyntaxError` when `qw.py` starts.** The Python is older than 3.9. Install a newer one.
 - **`No such file or directory` for `qw.py`.** Give the full path to the script inside the plugin folder, or `cd` to that folder first.
-- **The hooks never fire.** `hooks.json` runs `py -3`, the Windows Python launcher. The python.org installer adds it; check with `py -3 --version`. Restart the agent after installing so the hooks load.
+- **The hooks never fire.** `hooks.json` runs `py -3`, the Windows Python launcher. The python.org installer adds it; check with `py -3 --version`. After an update type `/reload-plugins` or start a new session.
 - **`python3` opens the Microsoft Store.** Call it as `python`, not `python3`.

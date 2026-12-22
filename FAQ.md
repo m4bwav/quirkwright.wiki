@@ -14,9 +14,13 @@ No. The hook runs `qw.py check` without `--expect-eol`, and CRLF alone is not an
 
 The rules and `check` and `wait` are plain Python and not tied to Windows, but they were only tested on Windows. `pid` reads Windows process command lines. The hooks run `py -3`, which is the Windows launcher.
 
-## Why is the heredoc hook off?
+## Do I still need the backslash rule?
 
-The owner turned on only the kill guard and the byte check for 0.2.1. The heredoc warning is still built and tested; [Hooks](Hooks) says how to turn it on.
+Not on Claude Code 2.1.349 or later. Run `python qw.py doctor`: `quirks_there` lists the fixed quirks that your version still has. The VS Code extension carries its own copy of Claude Code, so its version can differ from `claude --version`. The heredoc warning hook was removed in 0.5.0 for the same reason.
+
+## The agent says auto mode blocked something. What can I do?
+
+Allow it at the `Blocked by auto mode` prompt (Claude Code 2.1.347 or later), press `r` on it in `/permissions` under **Recently blocked** (terminal only), or name the action and its target in your next message. When the same kind of action is blocked again and again, run `/auto-mode-setup`, or look at the rules that `qw.py automode` can add for you ([Commands](Commands#automode)).
 
 ## Which version do I have?
 
