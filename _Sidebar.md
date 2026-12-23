@@ -10,6 +10,7 @@
 
 - [Rules](Rules)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Hooks](Hooks)
 
 **The project**
