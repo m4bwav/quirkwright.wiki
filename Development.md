@@ -17,7 +17,7 @@
 python -m unittest discover -s tests
 ```
 
-34 tests pass at 0.5.0. There is no CI workflow; tests run locally before each merge. Set `QUIRKWRIGHT_HOME` to the folder with your `leak-terms.txt` so the leak test checks every tracked file against your private terms.
+35 tests pass at 0.5.2. There is no CI workflow; tests run locally before each merge. Set `QUIRKWRIGHT_HOME` to the folder with your `leak-terms.txt` so the leak test checks every tracked file against your private terms.
 
 ## Rules for changes
 

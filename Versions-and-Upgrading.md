@@ -1,5 +1,7 @@
 | Version | Date | Changes |
 |---|---|---|
+| 0.5.2 | 2026-12-23 | Program paths that cmd.exe does not take, programs in the current folder that Claude Code's shells do not find, Python time limits that leave the program running, and the CRs that `sed`, `awk` and `grep` of Git Bash drop. |
+| 0.5.1 | 2026-12-22 | `--help` explains every command. |
 | 0.5.0 | 2026-12-22 | Every rule names the Claude Code versions it applies to, after 2.1.339 to 2.1.349 fixed six quirks. `doctor` names the running version and reports the real stdout encoding. The heredoc warning hook is removed. |
 | 0.4.4 | 2026-12-05 | Reference page for Python failures that the Windows host causes. |
 | 0.4.3 | 2026-12-01 | `doctor` finds macOS-only options in the ssh config. |

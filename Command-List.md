@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `qw.py` 0.5.1, printed from the tool's own help.
+Every command of `qw.py` 0.5.2, printed from the tool's own help.
 
 | command | what it does |
 |---|---|

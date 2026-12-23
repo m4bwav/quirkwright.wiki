@@ -20,5 +20,5 @@ Agents are mostly trained on Linux transcripts. On Windows an argument such as `
 
 - [Getting started](Getting-Started): install, then the first commands.
 - [FAQ](FAQ): what the hooks catch and what they do not.
-- [Versions and upgrading](Versions-and-Upgrading): what changed up to 0.5.0.
-- [Command list](Command-List): every command of `qw.py` 0.5.1 with its options, from the tool's own help.
+- [Versions and upgrading](Versions-and-Upgrading): what changed up to 0.5.2.
+- [Command list](Command-List): every command of `qw.py` 0.5.2 with its options, from the tool's own help.
